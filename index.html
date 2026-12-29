@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Legora in Australia &amp; Asia-Pacific — concept</title>
+<style>
+/* Legora's own typefaces, loaded from their servers (proprietary) */
+@font-face{font-family:"Legora Sans";font-weight:400;font-display:swap;src:url(https://framerusercontent.com/assets/i56kX2ej8MO4bfzL4Xsqb6lE.woff2) format("woff2")}
+@font-face{font-family:"Legora Sans";font-weight:500;font-display:swap;src:url(https://framerusercontent.com/assets/oRgEtMAcBe3q6vV5R06alsSa1M.woff2) format("woff2")}
+:root{
+  --green-900:#00301e; --green-800:#003d26; --green-700:#005032;
+  --ink:#0d1016; --paper:#fafaf9; --stone:#68655e; --line:#ecece7; --mist:#e6e6e6;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --banner:43px; --nav:72px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Legora Sans",system-ui,sans-serif;font-weight:400;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #a1c699;outline-offset:3px}
+.skip{position:fixed;left:16px;top:-60px;z-index:100;background:#fff;color:var(--ink);padding:10px 16px;border-radius:48px}
+.skip:focus{top:8px}
+
+/* Banner + nav */
+.top{position:fixed;inset:0 0 auto;z-index:50}
+.banner{height:var(--banner);display:flex;align-items:center;justify-content:center;gap:8px;background:var(--green-800);color:#fff;font-size:15px;padding:0 16px;white-space:nowrap;overflow:hidden}
+.banner span.more{opacity:.6;transition:opacity .25s var(--ease)}
+.banner:hover .more{opacity:1}
+.banner .short{display:none}
+nav{height:var(--nav);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 10px 0 24px;color:#fff;border-bottom:1px solid transparent;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease)}
+.top.solid nav{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.links,.actions{display:flex;align-items:center;gap:30px;font-size:15px}
+.actions{justify-content:flex-end}
+.links a,.actions .plain{transition:opacity .25s var(--ease)}
+.links a:hover,.actions .plain:hover{opacity:.6}
+.logo{display:block;width:89px;height:17px}
+.logo svg{display:block;width:100%;height:100%;fill:currentColor}
+.menu-btn{display:none;background:none;border:0;color:inherit;font:inherit;font-size:15px;cursor:pointer;justify-self:start;padding:10px 0}
+
+/* Legora pill button */
+.btn{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 5px 0 15px;border-radius:48px;background:var(--green-700);color:#fff;font-weight:500;font-size:14.4px;letter-spacing:-.01em;white-space:nowrap;transition:background .25s var(--ease),color .25s var(--ease)}
+.btn i{width:20px;height:20px;border-radius:48px;background:#fff;color:var(--green-700);display:grid;place-items:center;overflow:hidden}
+.btn i svg{width:11px;height:11px;transition:transform .3s var(--ease)}
+.btn:hover{background:var(--green-800)}
+.btn:hover i svg{transform:translateX(2px)}
+.btn.ghost{background:rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.btn.ghost:hover{background:rgba(255,255,255,.26)}
+.btn.ghost i{background:rgba(255,255,255,.9);color:var(--ink)}
+.btn.big{height:38px;font-size:15px;padding:0 6px 0 18px}
+.btn.big i{width:26px;height:26px}
+
+.drawer{position:fixed;inset:calc(var(--banner) + var(--nav)) 0 0;z-index:49;background:var(--paper);padding:24px;display:flex;flex-direction:column;gap:4px;font-size:28px;overflow:auto}
+.drawer[hidden]{display:none}
+.drawer a{padding:10px 0;border-bottom:1px solid var(--line)}
+
+/* Hero */
+.hero{position:relative;height:100svh;min-height:600px;background:#14140f}
+.hero.scrub{height:240svh}
+.stage{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden;color:#fff}
+.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.stage canvas.frames{opacity:0;transition:opacity .4s var(--ease)}
+.stage canvas.frames.ready{opacity:1}
+.stage canvas.grain{pointer-events:none;opacity:1}
+.void{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle 150px at var(--mx,-999px) var(--my,-999px),rgba(12,12,9,.88) 0,rgba(12,12,9,.6) 45%,transparent 100%)}
+.stage.particles img,.stage.particles canvas.frames{filter:brightness(.72)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,8,.55) 0,rgba(10,10,8,.12) 26%,rgba(10,10,8,0) 50%,rgba(10,10,8,.6) 74%,rgba(10,10,8,.86) 100%)}
+.copy{position:absolute;left:0;right:0;bottom:0;padding:0 24px clamp(40px,7svh,72px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px}
+h1{font-weight:400;font-size:clamp(36px,3.9vw,56.25px);line-height:1.04;letter-spacing:-.005em;max-width:24ch;text-wrap:balance}
+.sub{font-size:18px;line-height:1.3;max-width:62ch;color:rgba(255,255,255,.88);text-wrap:balance}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+.w{display:inline-block}
+.js .rise{opacity:0;transform:translateY(14px);animation:rise .7s var(--ease) forwards;animation-delay:var(--d,0s)}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* Trusted-by strip: slow continuous logo row */
+.trusted{padding:60px 0 72px}
+.trusted h2{font-weight:400;font-size:13px;line-height:1.3;color:var(--stone);margin-bottom:34px;padding:0 24px}
+.marquee{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee ul{list-style:none;display:flex;flex:none;align-items:center;gap:80px;padding-right:80px;min-height:40px;animation:slide 45s linear infinite}
+.marquee:hover ul{animation-play-state:paused}
+.marquee li{flex:none;display:flex;align-items:center}
+.marquee img{display:block;width:auto;filter:brightness(0);opacity:.55}
+.marquee span{font-weight:500;font-size:22px;letter-spacing:-.015em;color:var(--stone);white-space:nowrap}
+@keyframes slide{to{transform:translateX(-100%)}}
+@media (max-width:767px){.trusted{padding:48px 0 56px}.trusted h2{padding:0 20px;text-align:center}.marquee ul{gap:52px;padding-right:52px;animation-duration:32s;zoom:.85}}
+@media (prefers-reduced-motion:reduce){.marquee{-webkit-mask-image:none;mask-image:none}.marquee ul{animation:none;flex:1;flex-wrap:wrap;justify-content:center;gap:28px 48px;padding:0 20px}.marquee ul[aria-hidden]{display:none}}
+/* Australia cards, modelled on Legora's product highlights */
+.au{padding:72px 24px 120px}
+.au h2{font-weight:400;font-size:clamp(30px,2.9vw,41.25px);line-height:1;letter-spacing:-.01em}
+.au .lead{font-size:18px;line-height:1.3;max-width:40ch;margin:28px 0 56px}
+.cards{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.card a{display:flex;flex-direction:column;height:100%}
+.art{aspect-ratio:4/5;background:linear-gradient(160deg,#eeeeeb,#dddcd7);display:flex;align-items:center;justify-content:center;padding:clamp(14px,1.8vw,28px);overflow:hidden;margin-bottom:22px}
+.art{position:relative}
+/* soft light that follows the cursor */
+.art::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .45s var(--ease);background:radial-gradient(260px circle at var(--lx,50%) var(--ly,30%),rgba(255,255,255,.75),rgba(255,255,255,.25) 40%,transparent 70%);mix-blend-mode:soft-light}
+.art::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .45s var(--ease);background:radial-gradient(180px circle at var(--lx,50%) var(--ly,30%),rgba(255,255,255,.45),transparent 70%);z-index:1}
+.card a:hover .art::after,.card a:hover .art::before{opacity:1}
+.panel{width:100%;background:rgba(255,255,255,.82);border:1px solid #fff;border-radius:10px;padding:18px 16px;box-shadow:0 20px 40px -24px rgba(13,16,22,.35);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.card a:hover .panel{transform:translateY(-6px);box-shadow:0 30px 50px -26px rgba(13,16,22,.4)}
+.ph{font-size:13px;color:var(--stone);margin-bottom:10px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:11px 0;border-top:1px solid var(--line);font-size:13px}
+.row b{font-weight:500;color:var(--green-700);text-align:right}
+.clock{font-size:44px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tz{font-size:13px;color:var(--stone);margin:6px 0 16px}
+.chips{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips li{border:1px solid var(--line);background:#fff;border-radius:8px;padding:14px 4px;text-align:center;font-size:13px}
+.ic{width:22px;height:22px;fill:none;stroke:var(--green-700);stroke-width:1.4;stroke-linejoin:round;margin-bottom:12px}
+.card h3{font-weight:400;font-size:18px;line-height:1.3;margin-bottom:8px}
+.card a>p{font-size:15px;line-height:1.3;color:#6b6b6b;margin-bottom:20px}
+.card .more{margin-top:auto;font-size:15px;transition:opacity .25s var(--ease)}
+.card a:hover .more{opacity:.6}
+.js .card{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--i) * .12s)}
+.js .cards.in .card{opacity:1;transform:none}
+@media (max-width:1080px){.cards{grid-template-columns:1fr 1fr;row-gap:48px}}
+@media (max-width:640px){.au{padding:56px 20px 80px}.au .lead{margin:20px 0 36px}.cards{grid-template-columns:1fr}.art{aspect-ratio:1/1}}
+@media (prefers-reduced-motion:reduce){.js .card{opacity:1;transform:none}}
+/* aOS: dark section with pill tabs */
+.aos{background:var(--ink);color:#fff;padding:120px 24px;overflow-x:clip}
+.aos header{text-align:center;max-width:760px;margin:0 auto 48px}
+.aos h2{font-weight:400;font-size:clamp(30px,2.9vw,41.25px);line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+.aos header p{font-size:18px;line-height:1.3;color:#e6e6e6;margin-top:22px;text-wrap:balance}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:32px}
+.tabs button{font:inherit;font-size:15px;color:#fff;background:rgba(255,255,255,.12);border:0;border-radius:48px;height:36px;padding:0 6px 0 16px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:background .25s var(--ease),color .25s var(--ease)}
+.tabs button i{width:22px;height:22px;border-radius:48px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-style:normal;line-height:1;transition:transform .3s var(--ease),background .25s var(--ease)}
+.tabs button:hover{background:rgba(255,255,255,.2)}
+.tabs button[aria-selected="true"]{background:#fff;color:var(--ink)}
+.tabs button[aria-selected="true"] i{background:var(--green-700);color:#fff;transform:rotate(45deg)}
+/* paint blob that leaps between tabs */
+.tabs.goo{position:relative;isolation:isolate}
+.tabs.goo button[aria-selected="true"]{background:rgba(255,255,255,.12);color:#fff}
+.tabs.goo button span{position:relative;z-index:2;color:#fff;mix-blend-mode:difference}
+.tabs.goo button i{position:relative;z-index:2}
+.paint{position:absolute;inset:-90px -40px;pointer-events:none;z-index:1}
+.paint.flying{filter:url(#goo)}
+.paint b{position:absolute;left:0;top:0;background:#fff;border-radius:999px}
+.stagebox{max-width:1200px;margin:0 auto}
+.tabpanel{display:grid;grid-template-columns:1fr 1.25fr;border:1px solid rgba(255,255,255,.14);border-radius:12px;overflow:hidden;min-height:480px}
+.tabpanel[hidden]{display:none}
+/* each card rises in, then its contents follow */
+@keyframes card-in{from{opacity:0;transform:translateY(40px)}}
+@media (prefers-reduced-motion:no-preference){
+.tabpanel:not([hidden]){animation:card-in .55s var(--ease) both}
+.tabpanel:not([hidden]) :is(.tp-copy>*,.tp-art .panel){animation:card-in .5s var(--ease) both}
+.tabpanel:not([hidden]) .tp-copy>p{animation-delay:.07s}
+.tabpanel:not([hidden]) .tp-copy>ul{animation-delay:.14s}
+.tabpanel:not([hidden]) .tp-copy>.more{animation-delay:.21s}
+.tabpanel:not([hidden]) .tp-art .panel{animation-delay:.16s}
+}
+.tp-copy{padding:48px 40px;display:flex;flex-direction:column;align-items:flex-start}
+.tp-copy h3{font-weight:400;font-size:28px;line-height:1.1;letter-spacing:-.01em;margin-bottom:16px}
+.tp-copy>p{font-size:16px;line-height:1.4;color:#c3c3c3;margin-bottom:28px}
+.tp-copy ul{list-style:none;width:100%;margin-bottom:32px}
+.tp-copy li{border-top:1px solid rgba(255,255,255,.14);padding:12px 0;font-size:15px;line-height:1.3}
+.tp-copy .more{margin-top:auto;font-size:15px;transition:opacity .25s var(--ease)}
+.tp-copy .more:hover{opacity:.6}
+.tp-art{background:radial-gradient(120% 100% at 70% 20%,#1d4a35,#00301e 55%,#0b1a14);display:flex;align-items:center;justify-content:center;padding:clamp(18px,4vw,56px);color:var(--ink)}
+.tp-art .panel{max-width:460px;background:var(--paper)}
+.ask{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.35;margin-bottom:14px}
+.flow{list-style:none;counter-reset:n}
+.flow li{counter-increment:n;position:relative;padding:10px 0 10px 34px;font-size:13px}
+.flow li::before{content:counter(n);position:absolute;left:0;top:7px;width:22px;height:22px;border-radius:48px;background:var(--green-700);color:#fff;display:grid;place-items:center;font-size:11px}
+.flow li+li::after{content:"";position:absolute;left:10.5px;top:-9px;height:16px;border-left:1px solid #d0cdc8}
+.flow.time li::before{content:"";width:9px;height:9px;left:7px;top:14px}
+.aos :focus-visible{outline-color:#a1c699}
+@media (max-width:860px){.aos{padding:80px 20px}.tabpanel{grid-template-columns:1fr;min-height:0}.tp-copy{padding:32px 24px}.tp-art{min-height:360px}}
+.turn{width:15px;height:13px;fill:none;stroke:currentColor;stroke-width:1.4;vertical-align:-2px;margin-right:4px}
+/* pinned: scrolling steps through the tabs */
+.aos.pinned{padding:0}
+.pinned .aos-pin{position:sticky;top:calc(var(--banner) + var(--nav));height:calc(100vh - var(--banner) - var(--nav));display:flex;flex-direction:column;justify-content:center;padding:2.5vh 24px}
+.pinned header{margin:0 auto 3.5vh}
+.pinned header p{margin-top:1.8vh}
+.pinned .tabs{margin-bottom:2.5vh}
+.pinned .stagebox{width:100%;flex:0 1 500px;min-height:0}
+.pinned .tabpanel{height:100%;min-height:0;grid-template-rows:minmax(0,1fr)}
+.pinned .tp-copy{padding:min(48px,4vh) 40px;min-height:0}
+.pinned .tp-copy h3{margin-bottom:1.6vh}
+.pinned .tp-copy>p{margin-bottom:min(28px,2.4vh)}
+.pinned .tp-copy ul{margin-bottom:2vh}
+.pinned .tp-copy li{padding:min(12px,1.2vh) 0}
+.pinned .tp-art{min-height:0;padding-block:16px}
+@media (max-height:760px){.pinned .row{padding:7px 0}.pinned .ask{padding:8px 12px;margin-bottom:8px}.pinned .flow li{padding-block:6px}.pinned .flow li::before{top:3px}.pinned .flow.time li::before{top:10px}.pinned .panel{padding:14px}}
+/* practice areas: green fills outward from where the cursor enters */
+.areas{padding:120px 24px}
+.areas h2{font-weight:400;font-size:clamp(30px,2.9vw,41.25px);line-height:1.05;letter-spacing:-.01em;margin-bottom:56px;text-wrap:balance}
+.area-grid{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.area-grid li{grid-column:span 2}
+.area-grid li:nth-child(n+4){grid-column:span 3}
+.area-grid a{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;height:100%;min-height:300px;padding:32px;background:#f0f0ec;border-radius:12px;transition:color .4s var(--ease)}
+.area-grid a::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--green-900);clip-path:circle(0 at var(--lx,50%) var(--ly,50%));transition:clip-path .6s var(--ease)}
+.area-grid a:is(:hover,:focus-visible){color:#fff}
+.area-grid a:is(:hover,:focus-visible)::before{clip-path:circle(150% at var(--lx,50%) var(--ly,50%))}
+.area-grid .ic{width:28px;height:28px;stroke-width:1.2;margin-bottom:auto;transition:stroke .4s var(--ease)}
+.area-grid h3{font-weight:400;font-size:28px;line-height:1.1;letter-spacing:-.01em;margin:56px 0 10px}
+.area-grid p{font-size:15px;line-height:1.35;color:var(--stone);max-width:34ch;margin-bottom:24px;transition:color .4s var(--ease)}
+.area-grid .more{font-size:15px}
+.area-grid a:is(:hover,:focus-visible) .ic{stroke:#fff}
+.area-grid a:is(:hover,:focus-visible) p{color:#d6ded9}
+.js .area-grid li{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i) * .1s)}
+.js .area-grid.in li{opacity:1;transform:none}
+@media (max-width:1080px){.area-grid li,.area-grid li:nth-child(n+4){grid-column:span 3}.area-grid li:last-child{grid-column:span 6}}
+@media (max-width:640px){.areas{padding:80px 20px}.areas h2{margin-bottom:36px}.area-grid li,.area-grid li:nth-child(n+4),.area-grid li:last-child{grid-column:span 6}.area-grid a{min-height:0;padding:24px}.area-grid h3{margin-top:32px}}
+@media (prefers-reduced-motion:reduce){.js .area-grid li{opacity:1;transform:none;transition:none}.area-grid a,.area-grid a::before{transition:none}}
+/* impact stats */
+.impact{background:var(--green-900);color:#fff;padding:120px 24px}
+.impact h2{font-weight:400;font-size:clamp(30px,2.9vw,41.25px);line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+.impact .lead{font-size:18px;line-height:1.3;color:#d6ded9;margin:22px 0 72px}
+.stats{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.num{font-size:clamp(72px,11vw,160px);line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.meter{display:block;height:2px;background:rgba(255,255,255,.18);margin:28px 0 18px;position:relative}
+.meter::after{content:"";position:absolute;inset:0;background:#a1c699;transform-origin:left;transform:scaleX(var(--v))}
+.what{font-size:18px;line-height:1.35;max-width:24ch}
+.impact .source{font-size:13px;line-height:1.5;color:#b4c2ba;max-width:70ch;margin-top:64px}
+.source a{text-decoration:underline;text-underline-offset:3px}
+.impact :focus-visible{outline-color:#a1c699}
+.js .stats .meter::after{transform:scaleX(0);transition:transform .8s var(--ease);transition-delay:calc(var(--i) * .15s)}
+.js .stats.in .meter::after{transform:scaleX(var(--v))}
+@media (max-width:767px){.impact{padding:80px 20px}.impact .lead{margin-bottom:48px}.stats{grid-template-columns:1fr;gap:48px}.num{font-size:96px}.impact .source{margin-top:48px}}
+@media (prefers-reduced-motion:reduce){.js .stats .meter::after{transform:scaleX(var(--v));transition:none}}
+/* security: bordered columns, as on legora.com */
+.secure{background:var(--ink);color:#fff;padding:120px 24px}
+.secure h2{font-weight:400;font-size:clamp(30px,2.9vw,41.25px);line-height:1.1;letter-spacing:-.01em;max-width:18ch;margin-bottom:64px;text-wrap:balance}
+.badges{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-block:1px solid rgba(255,255,255,.14)}
+.badges li{position:relative;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:24px 20px;border-left:1px solid rgba(255,255,255,.14)}
+.badges li:first-child{border-left:0}
+.badges li::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:#a1c699;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.badges li:hover::before{transform:scaleX(1)}
+.badges h3{font-weight:400;font-size:clamp(20px,2vw,28px);line-height:1.1}
+.badges p{font-size:14px;line-height:1.4;color:#b9bcc2}
+.controls{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:40px 0 48px}
+.controls li{border:1px solid rgba(255,255,255,.18);border-radius:48px;padding:9px 16px;font-size:14px}
+.secure .more{font-size:15px;transition:opacity .25s var(--ease)}
+.secure .more:hover{opacity:.6}
+.secure :focus-visible{outline-color:#a1c699}
+.js .badges li{opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i) * .1s)}
+.js .badges.in li{opacity:1;transform:none}
+@media (max-width:1080px){.badges{grid-template-columns:repeat(3,minmax(0,1fr))}.badges li{border-bottom:1px solid rgba(255,255,255,.14)}.badges li:nth-child(4){border-left:0}.badges{border-bottom:0}}
+@media (max-width:640px){.secure{padding:80px 20px}.secure h2{margin-bottom:40px}.badges{grid-template-columns:1fr}.badges li{border-left:0;min-height:0;gap:10px;padding:22px 0}}
+@media (prefers-reduced-motion:reduce){.js .badges li{opacity:1;transform:none;transition:none}.badges li::before{transition:none}}
+/* final call to action */
+.cta{padding:96px 24px}
+.cta-card{display:grid;grid-template-columns:1fr 1fr;background:var(--green-900);color:#fff;border-radius:16px;overflow:hidden;min-height:480px}
+.cta-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(32px,5vw,72px)}
+.cta h2{font-weight:400;font-size:clamp(30px,3.4vw,48px);line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+.cta-copy>p{font-size:18px;line-height:1.4;color:#d6ded9;max-width:44ch;margin:22px 0 32px}
+.cta .btn.light{background:#fff;color:var(--ink)}
+.cta .btn.light:hover{background:#e6ece8}
+.cta .btn.light i{background:var(--green-700);color:#fff}
+.cta-copy>.contact{font-size:14px;margin:28px 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.18)}
+.contact strong{font-weight:500;color:#fff}
+.cta-art{position:relative;min-height:320px}
+.cta-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%}
+.cta-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--green-900),transparent 45%)}
+.cta :focus-visible{outline-color:#a1c699}
+@media (max-width:860px){.cta{padding:64px 16px}.cta-card{grid-template-columns:1fr}.cta-copy{padding:40px 24px}.cta-art{min-height:240px}.cta-art::after{background:linear-gradient(180deg,var(--green-900),transparent 50%)}}
+/* stays visible so the page is never mistaken for Legora's own */
+.concept{position:fixed;left:8px;bottom:8px;z-index:60;padding:5px 10px;border-radius:48px;background:#fff;color:var(--ink);border:1px solid var(--mist);font-size:11px;line-height:1.2;pointer-events:none}
+.foot{padding-bottom:56px!important}
+/* footer, following legora.com */
+.foot{background:#343434;color:#fff;padding:80px 24px 28px;font-size:15px}
+.foot-cols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:40px 24px}
+.foot summary{list-style:none;color:#a5a5a5;margin-bottom:16px;pointer-events:none}
+.foot summary::-webkit-details-marker{display:none}
+.foot ul{list-style:none;display:grid;gap:7px}
+.foot a{transition:opacity .25s var(--ease)}
+.foot a:hover{opacity:.6}
+.foot :focus-visible{outline-color:#a1c699}
+.foot-mark{display:flex;flex-direction:column;align-items:center;gap:22px;padding:112px 0 72px;text-align:center}
+.foot-mark svg{width:min(250px,60vw);aspect-ratio:var(--mark,5.2);height:auto;color:#5f9a78;fill:currentColor}
+.foot-mark p{color:#d0d0d0}
+.foot-base{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center}
+.social{display:flex;gap:16px}
+.foot-base>p:last-child{justify-self:end}
+@media (max-width:1080px){.foot-cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.foot{padding:32px 20px}.foot-cols{display:block;border-bottom:1px solid #6a6a6a}.foot details{border-top:1px solid #6a6a6a}.foot summary{pointer-events:auto;cursor:pointer;display:flex;justify-content:space-between;margin:0;padding:18px 0}.foot summary::after{content:"+"}.foot details[open] summary::after{content:"\2212"}.foot ul{padding-bottom:20px;gap:12px}.foot-mark{padding:64px 0 48px}.foot-base{grid-template-columns:1fr;justify-items:center;text-align:center}.foot-base>p:last-child{justify-self:center}}
+
+@media (max-width:1080px){
+  .links,.actions .plain.res{display:none}
+  .menu-btn{display:block}
+  nav{padding:0 10px 0 20px}
+  .actions{gap:18px}
+}
+@media (max-width:767px){
+  .stage img{object-position:68% 50%}
+  nav{padding-left:16px}.logo{width:72px;height:14px}.btn:not(.big){font-size:13px;padding-left:11px;gap:6px}
+  .banner{font-size:13px}
+  .banner .long{display:none}.banner .short{display:inline}
+  .actions .plain{display:none}
+  .sub{font-size:16px}
+  .copy{gap:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+  .js .rise{opacity:1;transform:none;animation:none}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 12 12"><path d="M2 6h8M6.5 2.5 10 6 6.5 9.500" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="play" viewBox="0 0 12 12"><path d="M3.500 2.2 10 6 3.500 9.8z" fill="currentColor"/></symbol>
+  <symbol id="wordmark" viewBox="0 0 88.4 17"><path d="M 78.33 9.476 L 80.527 3.623 L 82.7 9.476 L 78.332 9.476 Z M 86.789 13.446 L 81.578 0.371 L 79.453 0.371 L 74.241 13.446 C 73.82 14.515 73.33 15.63 72.629 16.488 L 72.629 16.627 L 76.438 16.627 L 76.438 16.488 C 76.089 15.908 76.065 15.49 76.554 14.189 L 77.535 11.565 L 83.494 11.565 L 84.475 14.189 C 84.966 15.49 84.942 15.908 84.591 16.488 L 84.591 16.627 L 88.4 16.627 L 88.4 16.488 C 87.699 15.629 87.207 14.515 86.788 13.446 M 64.428 7.733 L 62.161 7.733 L 62.161 2.345 L 64.428 2.345 C 66.133 2.345 67.348 3.389 67.348 4.993 C 67.348 6.597 66.133 7.733 64.428 7.733 Z M 64.545 0.371 L 58.82 0.371 L 58.82 0.487 C 59.615 1.229 59.615 2.228 59.615 3.204 L 59.615 14.096 C 59.615 15.42 59.591 15.722 59.078 16.488 L 59.078 16.627 L 62.699 16.627 L 62.699 16.488 C 62.186 15.722 62.162 15.42 62.162 14.096 L 62.162 9.683 L 62.699 9.683 C 64.148 9.683 64.195 10.102 65.877 12.748 L 68.33 16.626 L 71.998 16.626 L 71.998 16.463 C 70.806 15.58 70.199 14.861 68.283 11.958 C 67.372 10.588 66.765 9.798 66.157 9.357 C 68.494 8.777 69.896 7.104 69.896 4.898 C 69.896 2.111 67.699 0.37 64.545 0.37 M 48.704 14.608 C 45.34 14.608 42.7 12.122 42.7 8.477 C 42.7 4.832 45.34 2.392 48.704 2.392 C 52.069 2.392 54.687 4.878 54.687 8.477 C 54.687 12.076 52.046 14.608 48.704 14.608 Z M 48.704 17 C 53.704 17 57.256 13.192 57.256 8.477 C 57.256 3.762 53.472 0 48.704 0 C 43.937 0 40.129 3.808 40.129 8.477 C 40.129 13.146 43.681 17 48.704 17 Z M 32.773 17 C 35.016 17 36.604 16.49 38.194 15.398 L 38.194 8.803 L 35.787 8.803 L 35.787 13.841 C 35.11 14.26 34.081 14.608 32.773 14.608 C 29.315 14.608 26.838 12.007 26.838 8.477 C 26.838 4.947 29.409 2.392 32.96 2.392 C 34.223 2.392 35.32 2.764 36.091 3.252 C 36.488 3.508 37.049 3.949 37.587 4.552 L 37.727 4.552 L 37.727 1.185 C 36.582 0.465 34.736 0 32.89 0 C 27.96 0 24.269 3.808 24.269 8.477 C 24.269 13.146 27.891 17 32.774 17 M 19.822 14.515 L 15.172 14.515 L 15.172 9.313 L 21.808 9.313 L 21.808 7.2 L 15.172 7.2 L 15.172 2.485 L 22.111 2.485 L 22.111 0.371 L 12.088 0.371 L 12.088 0.51 C 12.601 1.277 12.625 1.579 12.625 2.903 L 12.625 14.096 C 12.625 15.42 12.601 15.722 12.088 16.488 L 12.088 16.627 L 22.017 16.627 L 23.068 13.794 L 22.905 13.794 C 21.83 14.421 21.456 14.515 19.82 14.515 M 0 16.488 L 0 16.627 L 9.346 16.627 L 10.397 13.794 L 10.233 13.794 C 9.159 14.421 8.785 14.515 7.149 14.515 L 3.084 14.515 L 3.084 0.371 L 0 0.371 L 0 0.51 C 0.514 1.277 0.537 1.579 0.537 2.903 L 0.537 14.096 C 0.537 15.42 0.514 15.722 0 16.488 Z"/></symbol>
+</svg>
+
+<header class="top">
+  <a class="banner" href="https://legora.com/product/atlas">
+    <span class="long">Introducing Atlas: the intelligence engine for legal work</span><span class="short">Introducing Atlas</span>
+    <span class="more">Learn more →</span>
+  </a>
+  <nav aria-label="Main">
+    <button class="menu-btn" aria-expanded="false" aria-controls="drawer">Menu</button>
+    <div class="links">
+      <a href="https://legora.com/product/aos">Product</a>
+      <a href="https://legora.com/">Solutions</a>
+      <a href="https://legora.com/security">Security</a>
+      <a href="https://legora.com/customers">Customers</a>
+      <a href="https://legora.com/about">Company</a>
+    </div>
+    <a class="logo" href="#main" aria-label="Legora home"><svg><use href="#wordmark"/></svg></a>
+    <div class="actions">
+      <a class="plain res" href="https://legora.com/blog">Resources</a>
+      <a class="plain" href="#" data-inert>Log in</a>
+      <a class="btn" href="#" data-inert>Book a demo <i><svg><use href="#arrow"/></svg></i></a>
+    </div>
+  </nav>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <a href="https://legora.com/product/aos">Product</a><a href="https://legora.com/">Solutions</a><a href="https://legora.com/security">Security</a><a href="https://legora.com/customers">Customers</a><a href="https://legora.com/about">Company</a><a href="https://legora.com/blog">Resources</a><a href="#" data-inert>Log in</a>
+</div>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="stage">
+      <img src="assets/poster.jpg" alt="Lawyers in silhouette behind office glass, overlooking Sydney Harbour Bridge and the city at dusk" fetchpriority="high">
+      <canvas class="frames" aria-hidden="true"></canvas>
+      <div class="void" aria-hidden="true"></div>
+      <canvas class="grain" aria-hidden="true"></canvas>
+      <div class="shade"></div>
+      <div class="copy">
+        <h1 id="hero-title">AI-powered legal work for Australia &amp; Asia&#8209;Pacific.</h1>
+        <p class="sub rise" style="--d:.55s">Trusted by leading Australian law firms and in-house teams. Connected to trusted Australian legal sources, with control over where your data is stored.</p>
+        <div class="ctas rise" style="--d:.7s">
+          <a class="btn big" href="#" data-inert>Book a demo <i><svg><use href="#arrow"/></svg></i></a>
+          <a class="btn big ghost" href="#" data-inert>Watch product tour <i><svg><use href="#play"/></svg></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="trusted" aria-labelledby="trusted-title">
+    <h2 id="trusted-title">Trusted by leading firms in Australia</h2>
+    <div class="marquee">
+      <ul>
+        <li><span>Allens</span></li>
+        <li><img src="https://www.minterellison.com/api/sitecore-media/-/media/minterellison-corporate/_testing/minterellison-whitelogo.svg" alt="MinterEllison" style="height:23px" referrerpolicy="no-referrer"></li>
+        <li><img src="https://framerusercontent.com/images/FkNxaiSuHxQcvSQi7MbkPZBXQyY.png" alt="White &amp; Case" style="height:15px" referrerpolicy="no-referrer"></li>
+        <li><img src="https://marvel-b1-cdn.bc0a.com/f00000000160678/www.klgates.com/assets/images/logo.png" alt="K&amp;L Gates" style="height:22px" referrerpolicy="no-referrer"></li>
+        <li><span>HSF Kramer</span></li>
+        <li><img src="https://framerusercontent.com/images/D8epNKjwZUEBcMzn4QKtZfAad7M.png" alt="Baker McKenzie" style="height:44px" referrerpolicy="no-referrer"></li>
+        <li><img src="https://hwlebsworth.com.au/wp-content/uploads/2025/05/hwle_lawyers_logo_white.svg" alt="HWL Ebsworth" style="height:30px" referrerpolicy="no-referrer"></li>
+        <li><img src="https://framerusercontent.com/images/v3kRQbRvgd3j5c78pWKZA2Qp1BY.svg" alt="Dentons" style="height:46px" referrerpolicy="no-referrer"></li>
+        <li><img src="https://hamiltonlocke.com.au/wp-content/uploads/2022/08/HL-logo.svg" alt="Hamilton Locke" style="height:28px" referrerpolicy="no-referrer"></li>
+        <li><img src="https://www.holdingredlich.com/assets/images/logo.png" alt="Holding Redlich" style="height:30px" referrerpolicy="no-referrer"></li>
+      </ul>
+      <ul aria-hidden="true">
+        <li><span>Allens</span></li>
+        <li><img aria-hidden="true" src="https://www.minterellison.com/api/sitecore-media/-/media/minterellison-corporate/_testing/minterellison-whitelogo.svg" alt="MinterEllison" style="height:23px" referrerpolicy="no-referrer"></li>
+        <li><img aria-hidden="true" src="https://framerusercontent.com/images/FkNxaiSuHxQcvSQi7MbkPZBXQyY.png" alt="White &amp; Case" style="height:15px" referrerpolicy="no-referrer"></li>
+        <li><img aria-hidden="true" src="https://marvel-b1-cdn.bc0a.com/f00000000160678/www.klgates.com/assets/images/logo.png" alt="K&amp;L Gates" style="height:22px" referrerpolicy="no-referrer"></li>
+        <li><span>HSF Kramer</span></li>
+        <li><img aria-hidden="true" src="https://framerusercontent.com/images/D8epNKjwZUEBcMzn4QKtZfAad7M.png" alt="Baker McKenzie" style="height:44px" referrerpolicy="no-referrer"></li>
+        <li><img aria-hidden="true" src="https://hwlebsworth.com.au/wp-content/uploads/2025/05/hwle_lawyers_logo_white.svg" alt="HWL Ebsworth" style="height:30px" referrerpolicy="no-referrer"></li>
+        <li><img aria-hidden="true" src="https://framerusercontent.com/images/v3kRQbRvgd3j5c78pWKZA2Qp1BY.svg" alt="Dentons" style="height:46px" referrerpolicy="no-referrer"></li>
+        <li><img aria-hidden="true" src="https://hamiltonlocke.com.au/wp-content/uploads/2022/08/HL-logo.svg" alt="Hamilton Locke" style="height:28px" referrerpolicy="no-referrer"></li>
+        <li><img aria-hidden="true" src="https://www.holdingredlich.com/assets/images/logo.png" alt="Holding Redlich" style="height:30px" referrerpolicy="no-referrer"></li>
+      </ul>
+    </div>
+  </section>
+  <section class="au" aria-labelledby="au-title">
+    <h2 id="au-title">Built for the Australian legal market</h2>
+    <p class="lead">Local sources, a local team and control over your data, inside the tools your lawyers already use.</p>
+    <ul class="cards">
+      <li class="card" style="--i:0">
+        <a href="https://legora.com/security">
+          <div class="art" aria-hidden="true"><div class="panel"><p class="ph">Data governance</p><div class="row"><span>Storage location</span><b>Set by you</b></div><div class="row"><span>Retention period</span><b>Set by you</b></div><div class="row"><span>Encryption keys</span><b>BYOK</b></div><div class="row"><span>Model training</span><b>Never</b></div></div></div>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8 7.500 9.5 4.3-1.500 7.500-4.900 7.500-9.500V6L12 3zM9 12l2.2 2.2L15.500 10"/></svg>
+          <h3>Control over your data</h3>
+          <p>Decide where your data is stored and how long it is kept. SOC 2 Type II, ISO 27001 and ISO 42001 certified.</p>
+          <span class="more"><svg class="turn" viewBox="0 0 16 14" aria-hidden="true"><path d="M2 1v7h11M9.500 4.500 13 8l-3.500 3.500"/></svg> Read more</span>
+        </a>
+      </li>
+      <li class="card" style="--i:1">
+        <a href="https://legora.com/newsroom/legora-and-jade-partner-to-bring-australia%E2%80%99s-trusted-case-law-and-legislation-to-ai-native-legal-research">
+          <div class="art" aria-hidden="true"><div class="panel"><p class="ph">Australian sources</p><div class="row"><span>JADE</span><b>Case law</b></div><div class="row"><span>JADE</span><b>Legislation</b></div><div class="row"><span>InfoTrack</span><b>Property searches</b></div><div class="row"><span>InfoTrack</span><b>Company data</b></div></div></div>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500C6.500 4 9.500 4 12 6c2.500-2 5.500-2 8-.500V19c-2.500-1.500-5.500-1.500-8 .500-2.500-2-5.500-2-8-.500V5.500zM12 6v13.500"/></svg>
+          <h3>Australian legal sources</h3>
+          <p>JADE case law and legislation will power legal research, alongside InfoTrack property and company data.</p>
+          <span class="more"><svg class="turn" viewBox="0 0 16 14" aria-hidden="true"><path d="M2 1v7h11M9.500 4.500 13 8l-3.500 3.500"/></svg> Read more</span>
+        </a>
+      </li>
+      <li class="card" style="--i:2">
+        <a href="https://legora.com/newsroom/legora-expands-across-asia-pacific-with-new-offices-in-singapore-and-tokyo">
+          <div class="art" aria-hidden="true"><div class="panel"><p class="ph">Sydney office</p><p class="clock" data-clock>--:--</p><p class="tz">Local time in Sydney</p><div class="row"><span>Onboarding</span><b>Your time zone</b></div><div class="row"><span>Training</span><b>Your time zone</b></div></div></div>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.500-6-6.500-11.500a6.500 6.500 0 0 1 13 0C18.500 15 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/></svg>
+          <h3>A team based in Sydney</h3>
+          <p>Heather Paterson leads APAC and Japan from Sydney, with onboarding, training and support close to you.</p>
+          <span class="more"><svg class="turn" viewBox="0 0 16 14" aria-hidden="true"><path d="M2 1v7h11M9.500 4.500 13 8l-3.500 3.500"/></svg> Read more</span>
+        </a>
+      </li>
+      <li class="card" style="--i:3">
+        <a href="https://legora.com/product/integrations">
+          <div class="art" aria-hidden="true"><div class="panel"><p class="ph">Integrations</p><ul class="chips"><li>iManage</li><li>NetDocuments</li><li>SharePoint</li><li>Word</li><li>Outlook</li><li>Excel</li></ul></div></div>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM16.500 13v7M13 16.500h7"/></svg>
+          <h3>Works where you work</h3>
+          <p>Connects to iManage, NetDocuments and SharePoint, with add-ins for Word, Outlook and Excel.</p>
+          <span class="more"><svg class="turn" viewBox="0 0 16 14" aria-hidden="true"><path d="M2 1v7h11M9.500 4.500 13 8l-3.500 3.500"/></svg> Read more</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="aos" aria-labelledby="aos-title">
+    <div class="aos-pin">
+    <header>
+      <h2 id="aos-title">The agentic operating system for legal work</h2>
+      <p>Legora aOS&#8482; combines the power of large language models with deep legal expertise across 250+ skills.</p>
+    </header>
+    <div class="tabs" role="tablist" aria-label="Legora products"><button role="tab" id="t-agent" aria-controls="p-agent" aria-selected="true" tabindex="0"><span>Agent</span><i aria-hidden="true">+</i></button><button role="tab" id="t-monitors" aria-controls="p-monitors" aria-selected="false" tabindex="-1"><span>Monitors</span><i aria-hidden="true">+</i></button><button role="tab" id="t-legal-research" aria-controls="p-legal-research" aria-selected="false" tabindex="-1"><span>Legal Research</span><i aria-hidden="true">+</i></button><button role="tab" id="t-workflows" aria-controls="p-workflows" aria-selected="false" tabindex="-1"><span>Workflows</span><i aria-hidden="true">+</i></button><button role="tab" id="t-atlas" aria-controls="p-atlas" aria-selected="false" tabindex="-1"><span>Atlas</span><i aria-hidden="true">+</i></button></div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="goo" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="7"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -11"/></filter>
+    </svg>
+    <div class="stagebox">
+      <div class="tabpanel" role="tabpanel" id="p-agent" aria-labelledby="t-agent" tabindex="0">
+        <div class="tp-copy">
+          <h3>The execution engine of the aOS</h3>
+          <p>The Agent plans, executes, reviews and delivers complex legal work, while you stay in control where judgment is required.</p>
+          <ul><li>Selects the right tools for each task</li><li>Follows your standards through Skills</li><li>Research, drafting and review in one place</li></ul>
+          <a class="more" href="https://legora.com/product/agent"><svg class="turn" viewBox="0 0 16 14" aria-hidden="true"><path d="M2 1v7h11M9.500 4.500 13 8l-3.500 3.500"/></svg> Explore Agent</a>
+        </div>
+        <div class="tp-art" aria-hidden="true"><div class="panel"><p class="ask">Review this share purchase agreement against our playbook.</p><div class="row"><span>Plan</span><b>Approved by you</b></div><div class="row"><span>Execute</span><b>Done</b></div><div class="row"><span>Review</span><b>In progress</b></div><div class="row"><span>Deliver</span><b>Next</b></div></div></div>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="p-monitors" aria-labelledby="t-monitors" tabindex="0" hidden>
+        <div class="tp-copy">
+          <h3>Stay ahead of regulatory change</h3>
+          <p>Monitors scans regulation continuously and surfaces changes before they affect your business.</p>
+          <ul><li>One feed scoped to your perimeter</li><li>Assess impact and assign owners</li><li>Keep an audit trail</li></ul>
+          <a class="more" href="https://legora.com/product/monitors"><svg class="turn" viewBox="0 0 16 14" aria-hidden="true"><path d="M2 1v7h11M9.500 4.500 13 8l-3.500 3.500"/></svg> Explore Monitors</a>
+        </div>
+        <div class="tp-art" aria-hidden="true"><div class="panel"><p class="ph">Monitor setup</p><div class="row"><span>Jurisdiction</span><b>Australia</b></div><div class="row"><span>Topic</span><b>Financial services</b></div><div class="row"><span>Topic</span><b>Competition</b></div><div class="row"><span>Topic</span><b>Privacy</b></div><div class="row"><span>On change</span><b>Assign an owner</b></div></div></div>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="p-legal-research" aria-labelledby="t-legal-research" tabindex="0" hidden>
+        <div class="tp-copy">
+          <h3>The full picture of current law</h3>
+          <p>Research that maps how legal sources relate, so the Agent can follow them with accuracy.</p>
+          <ul><li>Publisher partnerships and official sources</li><li>JADE case law and legislation will power Australian research</li><li>Answers link back to their sources</li></ul>
+          <a class="more" href="https://legora.com/product/legal-research"><svg class="turn" viewBox="0 0 16 14" aria-hidden="true"><path d="M2 1v7h11M9.500 4.500 13 8l-3.500 3.500"/></svg> Explore Legal Research</a>
+        </div>
+        <div class="tp-art" aria-hidden="true"><div class="panel"><p class="ask">What is a director&#8217;s duty of care and diligence?</p><div class="row"><span>Corporations Act 2001 (Cth), s 180</span><b>Legislation</b></div><div class="row"><span>Related decisions</span><b>Case law</b></div><div class="row"><span>Citations</span><b>Linked</b></div></div></div>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="p-workflows" aria-labelledby="t-workflows" tabindex="0" hidden>
+        <div class="tp-copy">
+          <h3>Built on the way your team works</h3>
+          <p>Turn hard-earned expertise into repeatable processes that reason, guided by context and your knowledge.</p>
+          <ul><li>A visual builder for lawyers and knowledge teams</li><li>Tabular Review, drafting and research as steps</li><li>Consistent with your firm&#8217;s voice and policies</li></ul>
+          <a class="more" href="https://legora.com/product/workflows"><svg class="turn" viewBox="0 0 16 14" aria-hidden="true"><path d="M2 1v7h11M9.500 4.500 13 8l-3.500 3.500"/></svg> Explore Workflows</a>
+        </div>
+        <div class="tp-art" aria-hidden="true"><div class="panel"><p class="ph">First-pass contract review</p><ol class="flow"><li>Upload documents</li><li>Tabular Review</li><li>Check against playbook</li><li>Draft issues list</li><li>Partner review</li></ol></div></div>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="p-atlas" aria-labelledby="t-atlas" tabindex="0" hidden>
+        <div class="tp-copy">
+          <h3>Living legal intelligence</h3>
+          <p>Atlas organises documents, data and their relationships into a connected layer the Agent can navigate.</p>
+          <ul><li>Turns documents into dated facts</li><li>Connects information across a matter</li><li>Every source a click away</li></ul>
+          <a class="more" href="https://legora.com/product/atlas"><svg class="turn" viewBox="0 0 16 14" aria-hidden="true"><path d="M2 1v7h11M9.500 4.500 13 8l-3.500 3.500"/></svg> Explore Atlas</a>
+        </div>
+        <div class="tp-art" aria-hidden="true"><div class="panel"><p class="ph">Matter timeline</p><ol class="flow time"><li>Agreement signed</li><li>Variation issued</li><li>Notice of breach</li><li>Response received</li></ol><p class="tz">Each fact linked to its source document</p></div></div>
+      </div>
+    </div>
+    </div>
+  </section>
+  <section class="areas" aria-labelledby="areas-title">
+    <h2 id="areas-title">Every team. Every practice area.</h2>
+    <ul class="area-grid">
+      <li style="--i:0">
+        <a href="https://legora.com/solutions/ma">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>
+          <h3>M&amp;A</h3>
+          <p>Cross-border deal support across APAC jurisdictions.</p>
+          <span class="more"><svg class="turn" viewBox="0 0 16 14" aria-hidden="true"><path d="M2 1v7h11M9.500 4.500 13 8l-3.500 3.500"/></svg> Read more</span>
+        </a>
+      </li>
+      <li style="--i:1">
+        <a href="https://legora.com/solutions/litigation">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14M5 7l-2.500 6a2.500 2.500 0 0 0 5 0L5 7zM19 7l-2.500 6a2.500 2.500 0 0 0 5 0L19 7z"/></svg>
+          <h3>Litigation</h3>
+          <p>Research and document review for Australian disputes.</p>
+          <span class="more"><svg class="turn" viewBox="0 0 16 14" aria-hidden="true"><path d="M2 1v7h11M9.500 4.500 13 8l-3.500 3.500"/></svg> Read more</span>
+        </a>
+      </li>
+      <li style="--i:2">
+        <a href="https://legora.com/solutions/banking">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9 12 4l9 5H3zM5.500 11v6M10 11v6M14 11v6M18.500 11v6M3 20h18"/></svg>
+          <h3>Banking &amp; Finance</h3>
+          <p>ASIC compliance, PDS review and financial services regulation.</p>
+          <span class="more"><svg class="turn" viewBox="0 0 16 14" aria-hidden="true"><path d="M2 1v7h11M9.500 4.500 13 8l-3.500 3.500"/></svg> Read more</span>
+        </a>
+      </li>
+      <li style="--i:3">
+        <a href="https://legora.com/solutions/tax">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3zM9 14l6-6M9.500 8.500h.010M14.500 13.500h.010"/></svg>
+          <h3>Tax</h3>
+          <p>ATO rulings, transfer pricing and international tax advisory.</p>
+          <span class="more"><svg class="turn" viewBox="0 0 16 14" aria-hidden="true"><path d="M2 1v7h11M9.500 4.500 13 8l-3.500 3.500"/></svg> Read more</span>
+        </a>
+      </li>
+      <li style="--i:4">
+        <a href="https://legora.com/solutions/in-house">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h10v17M15 9h4v12M3 21h18M8 8h4M8 12h4M8 16h4"/></svg>
+          <h3>In-House</h3>
+          <p>Board reporting, contract lifecycle and regulatory monitoring.</p>
+          <span class="more"><svg class="turn" viewBox="0 0 16 14" aria-hidden="true"><path d="M2 1v7h11M9.500 4.500 13 8l-3.500 3.500"/></svg> Read more</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="impact" aria-labelledby="impact-title">
+    <h2 id="impact-title">Measurable impact for legal teams</h2>
+    <p class="lead">Global results reported by in-house teams using Legora.</p>
+    <ul class="stats">
+      <li style="--i:0;--v:0.97">
+        <p class="num"><span aria-hidden="true" data-count="97">97%</span><span class="sr">97%</span></p>
+        <span class="meter" aria-hidden="true"></span>
+        <p class="what">can respond to stakeholders faster</p>
+      </li>
+      <li style="--i:1;--v:0.71">
+        <p class="num"><span aria-hidden="true" data-count="71">71%</span><span class="sr">71%</span></p>
+        <span class="meter" aria-hidden="true"></span>
+        <p class="what">are more confident in the quality of their work</p>
+      </li>
+      <li style="--i:2;--v:0.8">
+        <p class="num"><span aria-hidden="true" data-count="80">80%</span><span class="sr">80%</span></p>
+        <span class="meter" aria-hidden="true"></span>
+        <p class="what">accomplish more in the same amount of time</p>
+      </li>
+    </ul>
+    <p class="source">Source: <a href="https://legora.com/roi-in-house">Legora ROI report for in-house teams</a>, a qualitative study with legal industry analyst Ari Kaplan, covering 30 customers in 9 countries across the US and Europe.</p>
+  </section>
+  <section class="secure" aria-labelledby="secure-title">
+    <h2 id="secure-title">Enterprise-grade security. Control over your data.</h2>
+    <ul class="badges">
+      <li style="--i:0"><h3>SOC 2 Type II</h3><p>Independent audit of security controls over a period of time.</p></li>
+      <li style="--i:1"><h3>ISO 27001</h3><p>Certified information security management.</p></li>
+      <li style="--i:2"><h3>ISO 42001</h3><p>Certified management system for artificial intelligence.</p></li>
+      <li style="--i:3"><h3>GDPR</h3><p>Handling of personal data in line with EU data protection law.</p></li>
+      <li style="--i:4"><h3>HIPAA</h3><p>Safeguards for protected health information.</p></li>
+    </ul>
+    <ul class="controls"><li>No training on your data</li><li>Bring your own encryption keys</li><li>Control over data retention</li><li>AES-256 and TLS 1.2+ encryption</li><li>Single sign-on</li><li>Penetration tests twice a year</li><li>Zero Trust architecture</li></ul>
+    <a class="more" href="https://legora.com/security"><svg class="turn" viewBox="0 0 16 14" aria-hidden="true"><path d="M2 1v7h11M9.500 4.500 13 8l-3.500 3.500"/></svg> Explore Legora security</a>
+  </section>
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="cta-card">
+      <div class="cta-copy">
+        <h2 id="cta-title">See Legora in action for your APAC practice</h2>
+        <p>Book a personalised demo with our Sydney-based team and discover how Legora transforms legal work across the Asia-Pacific.</p>
+        <a class="btn big light" href="#" data-inert>Book a demo <i><svg><use href="#arrow"/></svg></i></a>
+        <p class="contact">Or contact our APAC team: <strong>Heather Paterson</strong>, Head of APAC &amp; Japan</p>
+      </div>
+      <div class="cta-art"><img src="assets/poster.jpg" alt="" loading="lazy"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-cols" role="navigation" aria-label="Footer">
+    <details open><summary>Product</summary><ul><li><a href="https://legora.com/product/aos">Legora aOS</a></li><li><a href="https://legora.com/product/word-add-in">Word Add-in</a></li><li><a href="https://legora.com/product/outlook-add-in">Outlook Add-in</a></li><li><a href="https://legora.com/product/excel-add-in">Excel Add-in</a></li><li><a href="https://legora.com/product/editor">Editor</a></li><li><a href="https://legora.com/product/mobile-app">Mobile app</a></li><li><a href="https://legora.com/product/tabular-review">Tabular Review</a></li><li><a href="https://legora.com/product/workflows">Workflows</a></li><li><a href="https://legora.com/product/legal-research">Legal Research</a></li><li><a href="https://legora.com/product/monitors">Monitors</a></li><li><a href="https://legora.com/product/agent">Agent</a></li><li><a href="https://legora.com/product/lists">Lists</a></li><li><a href="https://legora.com/product/skills">Skills</a></li><li><a href="https://legora.com/product/intake">Intake</a></li><li><a href="https://legora.com/product/integrations">Integrations</a></li><li><a href="https://legora.com/product/fact-intelligence">Fact Intelligence</a></li><li><a href="https://legora.com/product/atlas">Atlas</a></li><li><a href="https://legora.com/product/tasks">Tasks</a></li></ul></details>
+    <details open><summary>Solutions</summary><ul><li><a href="https://legora.com/solutions/ma">M&amp;A</a></li><li><a href="https://legora.com/solutions/litigation">Litigation</a></li><li><a href="https://legora.com/solutions/banking">Banking</a></li><li><a href="https://legora.com/solutions/tax">Tax</a></li><li><a href="https://legora.com/solutions/insurance">Insurance</a></li><li><a href="https://legora.com/solutions/law-firms">Law firms</a></li><li><a href="https://legora.com/solutions/small-mid-sized-firms">Mid-sized firms</a></li><li><a href="https://legora.com/solutions/in-house">In-house</a></li><li><a href="https://legora.com/solutions/inhouse-smb">In-house SMB</a></li><li><a href="https://legora.com/solutions/public-sector">Public sector</a></li><li><a href="https://legora.com/solutions/private-equity">Private equity</a></li></ul></details>
+    <details open><summary>Company</summary><ul><li><a href="https://legora.com/careers">Careers</a></li><li><a href="https://legora.com/blog">Blog</a></li><li><a href="https://legora.com/engineering">Engineering</a></li><li><a href="https://legora.com/for-good">Legora for Good</a></li><li><a href="https://legora.com/newsroom">Press</a></li><li><a href="https://legora.com/about">About</a></li><li><a href="https://legora.com/contact-us">Contact</a></li></ul></details>
+    <details open><summary>Certified</summary><ul><li><a href="https://legora.com/security">GDPR</a></li><li><a href="https://legora.com/security">AICPA SOC</a></li><li><a href="https://legora.com/security">ISO 27001</a></li><li><a href="https://legora.com/security">ISO 42001</a></li><li><a href="https://security.legora.com/">Trust Center</a></li></ul></details>
+    <details open><summary>Resources</summary><ul><li><a href="https://legora.com/bar">Introducing Legora BAR</a></li><li><a href="https://legora.com/bar/dec26">December 2026</a></li><li><a href="https://legora.com/bar/nov26">November 2026</a></li><li><a href="https://legora.com/bar/oct26">October 2026</a></li><li><a href="https://legora.com/bar/sept26">September 2026</a></li></ul></details>
+    <details open><summary>Legal</summary><ul><li><a href="https://legora.com/legal">Terms of use</a></li><li><a href="https://legora.com/legal/privacy-policy">Privacy Policy</a></li><li><a href="https://legora.com/legal/cookie-policy">Cookie Policy</a></li><li><a href="https://legora.com/legal/security">Security Policy</a></li></ul></details>
+  </div>
+  <div class="foot-mark">
+    <svg role="img" aria-label="Legora"><use href="#wordmark"/></svg>
+    <p>Sydney Office &#8212; Australia &amp; Asia-Pacific Operations</p>
+  </div>
+  <div class="foot-base">
+    <a href="#" data-inert>Cookie Settings</a>
+    <p class="social"><a href="https://x.com/WeAreLegora">X</a><a href="https://www.linkedin.com/company/wearelegora/">LinkedIn</a><a href="https://www.instagram.com/wearelegora/">Instagram</a><a href="https://www.youtube.com/@WeAreLegora">YouTube</a></p>
+    <p>&#169; 2026 Legora. All rights reserved.</p>
+  </div>
+</footer>
+<p class="concept">Unofficial concept, not affiliated with Legora</p>
+
+<script src="assets/poster.js"></script>
+<script src="assets/frames.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const hero = $('.hero'), top_ = $('.top'), canvas = $('canvas.frames'), ctx = canvas.getContext('2d');
+  const btn = $('.menu-btn'), drawer = $('#drawer');
+  const motionOK = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Headline rises word by word, as on legora.com
+  const h1 = $('h1');
+  if (motionOK) {
+    h1.setAttribute('aria-label', h1.textContent);
+    h1.innerHTML = h1.textContent.split(' ').map((w, i) => `<span class="w rise" aria-hidden="true" style="--d:${.1 + i * .06}s">${w}</span>`).join(' ');
+  }
+
+  // Demo / login buttons are deliberately dead: this mockup collects nothing
+  document.querySelectorAll('[data-inert]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+
+  // Nav: clear over the hero, solid once the hero has left
+  const navState = () => top_.classList.toggle('solid', !drawer.hidden ? true : hero.getBoundingClientRect().bottom < innerHeight - 8);
+  addEventListener('scroll', navState, { passive: true });
+  navState();
+
+  const setMenu = open => { drawer.hidden = !open; btn.setAttribute('aria-expanded', open); btn.textContent = open ? 'Close' : 'Menu'; navState(); };
+  btn.addEventListener('click', () => setMenu(drawer.hidden));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) { setMenu(false); btn.focus(); } });
+
+  if (motionOK && window.Lenis) {
+    const lenis = new Lenis({ duration: 1.1 });
+    window.lenis = lenis;
+    const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+    if (window.ScrollTrigger) lenis.on('scroll', ScrollTrigger.update);
+  }
+
+  // Scroll-scrubbed frame sequence: desktop only, poster everywhere else
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.matchMedia().add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+    const N = 121, frames = [];
+    let want = 0, alive = true;
+    hero.classList.add('scrub');
+
+    const draw = () => {
+      // nearest loaded frame, so the canvas never blanks
+      let img;
+      for (let d = 0; d < N && !img; d++) img = [frames[want - d], frames[want + d]].find(f => f && f.complete && f.naturalWidth);
+      if (!img) return;
+      const s = Math.max(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight);
+      const w = img.naturalWidth * s, h = img.naturalHeight * s;
+      ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+      canvas.classList.add('ready');
+      window.heroFrame = img;
+    };
+    const size = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = canvas.clientWidth * dpr; canvas.height = canvas.clientHeight * dpr; draw();
+    };
+    for (let i = 0; i < N; i++) {
+      const img = new Image();
+      img.onload = () => { if (alive && Math.abs(i - want) < 3) draw(); };
+      img.src = window.HERO_FRAMES[i];
+      frames[i] = img;
+    }
+    addEventListener('resize', size); size();
+    ScrollTrigger.create({
+      trigger: hero, start: 'top top', end: 'bottom bottom',
+      onUpdate: self => { want = Math.round(self.progress * (N - 1)); draw(); }
+    });
+    navState();
+    return () => { alive = false; window.heroFrame = null; removeEventListener('resize', size); hero.classList.remove('scrub'); canvas.classList.remove('ready'); };
+  });
+})();
+</script>
+<script>
+// The hero picture is built from fine floating particles; the cursor loosens them.
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const stage = document.querySelector('.stage');
+  const layer = stage.querySelector('canvas.grain');
+  const voidEl = stage.querySelector('.void');
+  const gl = layer.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true });
+  if (!gl) return; // plain picture remains
+
+  // Tuning
+  const GAP = 2.8;        // spacing between particles, px
+  const FLOAT = 2.0;      // idle drift of every particle, px
+  const LOOSE = 0.035;    // share of particles that wander further
+  const RADIUS = 180;     // reach of the cursor, px
+  const PUSH = 85;        // how far the cursor throws them, px
+
+  const vs = `
+    attribute vec2 home; attribute vec3 seed;
+    uniform vec2 view, img, mouse, tail; uniform float time, dpr, force;
+    varying vec3 color_uv; uniform sampler2D tex;
+    vec2 scatter(vec2 c, float k) {
+      vec2 d = home - c; float len = max(length(d), 1.0);
+      float f = pow(smoothstep(${RADIUS}.0, 0.0, len), 1.4) * k;
+      float a = seed.x * 6.2832 + time * (seed.y - 0.5) * 2.4;
+      return (d / len * 0.85 + vec2(cos(a), sin(a)) * 0.75) * f * ${PUSH}.0 * (0.25 + seed.z * seed.z * 1.5);
+    }
+    void main() {
+      float loose = step(1.0 - ${LOOSE}, seed.z);
+      float amp = float(${FLOAT}) * (0.4 + seed.y) + loose * (5.0 + seed.x * 9.0);
+      vec2 drift = vec2(sin(time * (0.7 + seed.x * 0.9) + seed.y * 6.2832),
+                        cos(time * (0.6 + seed.y * 0.9) + seed.x * 6.2832)) * amp;
+      // slow shared current, so the whole field breathes like it is suspended
+      drift += vec2(sin(home.y * 0.014 + time * 0.55) + sin(home.x * 0.006 - time * 0.3),
+                    cos(home.x * 0.011 + time * 0.45)) * 1.8;
+      vec2 p = home + drift + scatter(mouse, force) + scatter(tail, force * 0.55);
+      float s = max(view.x / img.x, view.y / img.y);
+      vec2 uv = (home - (view - img * s) * 0.5) / (img * s);
+      float twinkle = 0.98 + 0.26 * seed.x + 0.1 * sin(time * 0.9 + seed.y * 40.0);
+      color_uv = vec3(uv, twinkle + loose * 0.35);
+      gl_Position = vec4(p.x / view.x * 2.0 - 1.0, 1.0 - p.y / view.y * 2.0, 0.0, 1.0);
+      gl_PointSize = float(${GAP}) * dpr * (0.95 + seed.y * 0.3) * (1.0 - loose * 0.3);
+    }`;
+  const fs = `
+    precision mediump float; varying vec3 color_uv; uniform sampler2D tex;
+    void main() {
+      float d = length(gl_PointCoord - 0.5);
+      float a = smoothstep(0.55, 0.38, d);
+      if (a <= 0.0) discard;
+      gl_FragColor = vec4(min(texture2D(tex, color_uv.xy).rgb * color_uv.z, 1.0) * a, a);
+    }`;
+
+  const shader = (type, src) => {
+    const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(sh));
+    return sh;
+  };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, shader(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return console.error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);
+  const U = n => gl.getUniformLocation(prog, n);
+  const u = { view: U('view'), img: U('img'), mouse: U('mouse'), tail: U('tail'), time: U('time'), dpr: U('dpr'), force: U('force') };
+
+  const texture = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, texture);
+  [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+  [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR));
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+  const buffer = gl.createBuffer();
+  let count = 0, w = 0, h = 0, shown = null, visible = true;
+  const size = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = stage.clientWidth; h = stage.clientHeight;
+    layer.width = w * dpr; layer.height = h * dpr;
+    gl.viewport(0, 0, layer.width, layer.height);
+    const data = [];
+    for (let y = 0; y < h + GAP; y += GAP) for (let x = 0; x < w + GAP; x += GAP)
+      data.push(x + (Math.random() - .5) * GAP * .6, y + (Math.random() - .5) * GAP * .6, Math.random(), Math.random(), Math.random());
+    count = data.length / 5;
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+    [['home', 2, 0], ['seed', 3, 8]].forEach(([n, len, off]) => {
+      const loc = gl.getAttribLocation(prog, n);
+      gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, len, gl.FLOAT, false, 20, off);
+    });
+    gl.uniform2f(u.view, w, h); gl.uniform1f(u.dpr, dpr);
+  };
+
+  const poster = new Image();
+  poster.src = window.HERO_POSTER;
+
+  const ptr = { x: -999, y: -999, mx: -999, my: -999, tx: -999, ty: -999, on: false, force: 0 };
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    stage.addEventListener('pointermove', e => {
+      const r = stage.getBoundingClientRect();
+      ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top;
+      if (!ptr.on && ptr.force < .02) { ptr.mx = ptr.tx = ptr.x; ptr.my = ptr.ty = ptr.y; }
+      ptr.on = true;
+    });
+    stage.addEventListener('pointerleave', () => { ptr.on = false; });
+  }
+
+  function tick(t) {
+    requestAnimationFrame(tick);
+    const src = window.heroFrame || poster;
+    if (!visible || !src.complete || !src.naturalWidth) return;
+    if (src !== shown) {
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src);
+      gl.uniform2f(u.img, src.naturalWidth, src.naturalHeight);
+      shown = src;
+      stage.classList.add('particles');
+    }
+    ptr.mx += (ptr.x - ptr.mx) * .14; ptr.my += (ptr.y - ptr.my) * .14;
+    ptr.tx += (ptr.x - ptr.tx) * .045; ptr.ty += (ptr.y - ptr.ty) * .045;
+    ptr.force += ((ptr.on ? 1 : 0) - ptr.force) * .06;
+    gl.uniform2f(u.mouse, ptr.mx, ptr.my); gl.uniform2f(u.tail, ptr.tx, ptr.ty);
+    voidEl.style.setProperty('--mx', ptr.mx + 'px'); voidEl.style.setProperty('--my', ptr.my + 'px');
+    voidEl.style.opacity = ptr.force;
+    gl.uniform1f(u.force, ptr.force); gl.uniform1f(u.time, t * .001);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.POINTS, 0, count);
+    window.heroDraws = (window.heroDraws || 0) + 1;
+  }
+
+  addEventListener('resize', size);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stage);
+  size();
+  requestAnimationFrame(tick);
+})();
+</script>
+<script>
+(() => {
+  const grid = document.querySelector('.cards');
+  new IntersectionObserver(([e], io) => { if (e.isIntersecting) { grid.classList.add('in'); io.disconnect(); } }, { threshold: .15 }).observe(grid);
+  grid.addEventListener('pointermove', e => {
+    const art = e.target.closest('.card')?.querySelector('.art');
+    if (!art || e.pointerType === 'touch') return;
+    const r = art.getBoundingClientRect();
+    art.style.setProperty('--lx', e.clientX - r.left + 'px');
+    art.style.setProperty('--ly', e.clientY - r.top + 'px');
+  });
+  const clock = document.querySelector('[data-clock]');
+  const fmt = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', hour: '2-digit', minute: '2-digit', hour12: false });
+  const tick = () => clock.textContent = fmt.format(new Date());
+  tick(); setInterval(tick, 15000);
+})();
+</script>
+<script>
+(() => {
+  const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
+  // White "paint" that jumps from the old tab to the new one
+  const list = document.querySelector('.tabs');
+  const paint = document.createElement('div');
+  paint.className = 'paint'; paint.setAttribute('aria-hidden', 'true');
+  const [body, ...drops] = [0, 1, 2, 3].map(() => paint.appendChild(document.createElement('b')));
+  list.append(paint); list.classList.add('goo');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const OX = 40, OY = 90, TIME = 440;
+  let raf = 0, now = null; // where the paint currently is
+  const rect = t => ({ x: t.offsetLeft, y: t.offsetTop, w: t.offsetWidth, h: t.offsetHeight });
+  const put = (el, cx, cy, w, h) => { el.style.width = w + 'px'; el.style.height = h + 'px'; el.style.transform = `translate(${cx - w / 2 + OX}px,${cy - h / 2 + OY}px)`; };
+  const rest = r => { now = { ...r }; put(body, r.x + r.w / 2, r.y + r.h / 2, r.w, r.h); drops.forEach(d => put(d, 0, 0, 0, 0)); paint.classList.remove('flying'); };
+  const clamp = v => Math.min(1, Math.max(0, v));
+  const ease = v => v < .5 ? 4 * v * v * v : 1 - (-2 * v + 2) ** 3 / 2;
+  const jump = tab => {
+    const a = now, b = rect(tab);
+    cancelAnimationFrame(raf);
+    if (!a || calm.matches) return rest(b);
+    const ax = a.x + a.w / 2, ay = a.y + a.h / 2, bx = b.x + b.w / 2, by = b.y + b.h / 2;
+    const lift = Math.min(62, 26 + Math.abs(bx - ax) * .09);
+    const at = p => ({ x: ax + (bx - ax) * ease(p), y: ay + (by - ay) * ease(p) - Math.sin(Math.PI * ease(p)) * lift });
+    const start = performance.now();
+    paint.classList.add('flying');
+    const step = () => {
+      const t = (performance.now() - start) / TIME;
+      const p = clamp(t / .8), c = at(p);
+      // gather into a ball, fly, then splat into the new pill and wobble
+      const ball = 30, gather = clamp(p / .25), spread = clamp((p - .72) / .28);
+      let w = a.w + (ball - a.w) * ease(gather), h = a.h + (ball - a.h) * ease(gather);
+      w += (b.w - w) * ease(spread); h += (b.h - h) * ease(spread);
+      const wob = t > .72 ? Math.sin((t - .72) * 22) * Math.exp(-(t - .72) * 7) : 0;
+      put(body, c.x, c.y, w * (1 + wob * .16), h * (1 - wob * .3));
+      now = { x: c.x - w / 2, y: c.y - h / 2, w, h };
+      drops.forEach((d, i) => {
+        const q = clamp((t - .07 * (i + 1)) / .8), e = at(q), size = [20, 15, 10][i] * Math.sin(Math.PI * clamp(q * 1.05));
+        put(d, e.x, e.y + i * 3, Math.max(0, size), Math.max(0, size));
+      });
+      if (t < 1.15) raf = requestAnimationFrame(step); else rest(b);
+    };
+    step();
+  };
+  const settle = () => { cancelAnimationFrame(raf); rest(rect(tabs.find(t => t.getAttribute('aria-selected') === 'true'))); };
+  new ResizeObserver(settle).observe(list);
+  document.fonts.ready.then(settle);
+
+  // While pinned, each tab owns a stretch of scroll
+  const section = document.querySelector('.aos'), pin = section.querySelector('.aos-pin');
+  const canPin = matchMedia('(min-width: 861px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)');
+  const STEP = .55; // screen heights of scroll per tab
+  let pinned = false;
+  const headH = () => parseFloat(getComputedStyle(pin).top) || 0;
+  const current = () => tabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
+  const onScroll = () => {
+    if (!pinned) return;
+    const travel = section.offsetHeight - pin.offsetHeight;
+    const done = headH() - section.getBoundingClientRect().top;
+    const i = Math.min(tabs.length - 1, Math.max(0, Math.floor(done / travel * tabs.length)));
+    if (i !== current()) select(tabs[i]);
+  };
+  const layout = () => {
+    pinned = canPin.matches;
+    section.classList.toggle('pinned', pinned);
+    section.style.height = pinned ? pin.offsetHeight + tabs.length * STEP * innerHeight + 'px' : '';
+    window.lenis?.resize();
+    window.ScrollTrigger?.refresh();
+    onScroll();
+  };
+  // Clicking a tab moves the scroll position to that tab's stretch, so the two stay in step
+  const goTo = tab => {
+    if (!pinned) return select(tab);
+    const travel = section.offsetHeight - pin.offsetHeight;
+    const y = section.getBoundingClientRect().top + scrollY - headH() + (tabs.indexOf(tab) + .5) / tabs.length * travel;
+    select(tab);
+    window.lenis ? window.lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y);
+  };
+
+  const select = (tab, focus) => {
+    if (tab.getAttribute('aria-selected') !== 'true') jump(tab);
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+    if (!pinned) window.ScrollTrigger?.refresh();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => goTo(t));
+    t.addEventListener('keydown', e => {
+      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      const next = tabs[(to + tabs.length) % tabs.length];
+      goTo(next); next.focus({ preventScroll: true });
+    });
+  });
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', layout);
+  canPin.addEventListener('change', layout);
+  layout();
+})();
+</script>
+<script>
+(() => {
+  const grid = document.querySelector('.area-grid');
+  new IntersectionObserver(([e], io) => { if (e.isIntersecting) { grid.classList.add('in'); io.disconnect(); } }, { threshold: .15 }).observe(grid);
+  const aim = e => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    const r = a.getBoundingClientRect();
+    a.style.setProperty('--lx', e.clientX - r.left + 'px');
+    a.style.setProperty('--ly', e.clientY - r.top + 'px');
+  };
+  grid.addEventListener('pointerover', aim);
+  grid.addEventListener('pointerout', aim);
+})();
+</script>
+<script>
+(() => {
+  const list = document.querySelector('.stats'), nums = [...list.querySelectorAll('[data-count]')];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calm) nums.forEach(n => n.textContent = '0%');
+  new IntersectionObserver(([e], io) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    list.classList.add('in');
+    if (calm) return;
+    const start = performance.now();
+    const step = now => {
+      let busy = false;
+      nums.forEach((n, i) => {
+        const p = Math.min(1, Math.max(0, (now - start - i * 150) / 800));
+        n.textContent = Math.round(n.dataset.count * (1 - (1 - p) ** 3)) + '%';
+        busy ||= p < 1;
+      });
+      if (busy) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, { threshold: .4 }).observe(list);
+})();
+</script>
+<script>
+(() => {
+  const list = document.querySelector('.badges');
+  new IntersectionObserver(([e], io) => { if (e.isIntersecting) { list.classList.add('in'); io.disconnect(); } }, { threshold: .2 }).observe(list);
+})();
+</script>
+<script>
+(() => {
+  // Footer columns collapse into an accordion on phones, as on legora.com
+  const small = matchMedia('(max-width: 640px)');
+  const set = () => document.querySelectorAll('.foot details').forEach(d => d.open = !small.matches);
+  small.addEventListener('change', set); set();
+})();
+</script>
+</body>
+</html>
